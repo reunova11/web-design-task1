@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Визитка</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      background: url('1000000815.jpg') no-repeat center center/cover;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.65);
+      padding: 50px 40px;
+      border-radius: 16px;
+      max-width: 800px;
+      width: 90%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .slider {
+      position: relative;
+      min-height: 160px;
+    }
+
+    .slide {
+      display: none;
+      font-size: 20px;
+      line-height: 1.6;
+      font-weight: 400;
+      animation: fade 1s;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    footer {
+      margin-top: 35px;
+      font-size: 14px;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="slider">
+      <div class="slide active">
+        Коммуникация, работа в команде, обучаемость, гибкость, time-management, системное мышление.
+      </div>
+      <div class="slide">
+        Знание принципов юзабилити, гайдлайнов, умение собирать дизайн-системы, работа с компонентами, типографикой, цветом, композицией.
+      </div>
+      <div class="slide">
+        Создание брендированных визуалов; векторная графика; анимация интерфейсов; проведение и анализ опросов; навык читать отчёты из аналитики.
+      </div>
+    </div>
+    <footer>
+      Разработка заняла ~5 минут. Использовалась нейросеть ChatGPT (OpenAI).
+    </footer>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let index = 0;
+
+    function showSlide(i) {
+      slides.forEach((slide, idx) => {
+        slide.classList.remove('active');
+        if (idx === i) slide.classList.add('active');
+      });
+    }
+
+    setInterval(() => {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }, 4000);
+  </script>
+</body>
+</html>
