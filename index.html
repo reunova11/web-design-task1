@@ -1,94 +1,142 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Визитка</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: #fff;
-      background: url('1000000815.jpg') no-repeat center center/cover;
-    }
-
-    .overlay {
-      background-color: rgba(0, 0, 0, 0.65);
-      padding: 50px 40px;
-      border-radius: 16px;
-      max-width: 800px;
-      width: 90%;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-    }
-
-    .slider {
-      position: relative;
-      min-height: 160px;
-    }
-
-    .slide {
-      display: none;
-      font-size: 20px;
-      line-height: 1.6;
-      font-weight: 400;
-      animation: fade 1s;
-    }
-
-    .slide.active {
-      display: block;
-    }
-
-    @keyframes fade {
-      from {opacity: 0;}
-      to {opacity: 1;}
-    }
-
-    footer {
-      margin-top: 35px;
-      font-size: 14px;
-      color: #ddd;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алина Сакварелидзе | Веб-дизайнер</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <div class="overlay">
-    <div class="slider">
-      <div class="slide active">
-        Коммуникация, работа в команде, обучаемость, гибкость, time-management, системное мышление.
-      </div>
-      <div class="slide">
-        Знание принципов юзабилити, гайдлайнов, умение собирать дизайн-системы, работа с компонентами, типографикой, цветом, композицией.
-      </div>
-      <div class="slide">
-        Создание брендированных визуалов; векторная графика; анимация интерфейсов; проведение и анализ опросов; навык читать отчёты из аналитики.
-      </div>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="profile-section">
+                <div class="photo-container">
+                    <img src="images/alina-photo.jpg" alt="Алина Сакварелидзе" class="profile-photo" id="profilePhoto">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <h1 class="name">Алина Сакварелидзе</h1>
+                <p class="profession">Веб-дизайнер & UX/UI специалист</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- About Section -->
+            <section class="about-section">
+                <h2 class="section-title">Обо мне</h2>
+                <p class="about-text">
+                    Для меня дизайн должен быть не только визуально приятным и аутентичным, но и логичным. 
+                    В работе выделяю уникальные черты бизнеса и отражаю это в дизайне.
+                </p>
+            </section>
+
+            <!-- Skills Section -->
+            <section class="skills-section">
+                <h2 class="section-title">Навыки и опыт</h2>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number" id="experienceYears">2</div>
+                        <div class="stat-label">года опыта</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">клиентов</div>
+                    </div>
+                </div>
+
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <i class="fas fa-briefcase skill-icon"></i>
+                        <span>Опыт работы в сфере графического дизайна: <strong>2 года</strong></span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-certificate skill-icon"></i>
+                        <span>Сертифицированный UX/UI специалист</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-graduation-cap skill-icon"></i>
+                        <span>Обучаемость</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-clock skill-icon"></i>
+                        <span>Time-management</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-user-check skill-icon"></i>
+                        <span>Знание принципов юзабилити, гайдлайнов</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-layer-group skill-icon"></i>
+                        <span>Умение собирать дизайн-системы</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="contact-section">
+                <h2 class="section-title">Свяжитесь со мной</h2>
+                <div class="contact-buttons">
+                    <button class="contact-btn" id="emailBtn">
+                        <i class="fas fa-envelope"></i> Написать на email
+                    </button>
+                    <button class="contact-btn" id="callBtn">
+                        <i class="fas fa-phone"></i> Позвонить
+                    </button>
+                </div>
+                <div class="contact-info" id="contactInfo"></div>
+            </section>
+
+            <!-- Counter Section -->
+            <section class="counter-section">
+                <h2 class="section-title">Посещения сайта</h2>
+                <div class="counter-container">
+                    <p>Этот сайт посетили:</p>
+                    <div class="counter" id="visitCounter">0</div>
+                    <p>раз</p>
+                </div>
+                <button class="reset-btn" id="resetCounter">Сбросить счетчик</button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Технологии</h3>
+                    <p>Использованная нейросеть: <strong>DeepSeek</strong></p>
+                    <p>Время выполнения: <span id="completionTime">20 минут</span></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Функционал на JavaScript</h3>
+                    <ul class="js-features">
+                        <li>Переключение светлой/темной темы</li>
+                        <li>Счетчик посещений (сохранение в localStorage)</li>
+                        <li>Интерактивные кнопки контактов</li>
+                        <li>Динамическое обновление информации</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <p class="copyright">
+                        &copy; <span id="currentYear">2024</span> Алина Сакварелидзе. Все права защищены.
+                    </p>
+                    <p class="made-with">
+                        Сайт сделан с <i class="fas fa-heart"></i> и Mobile First подходом
+                    </p>
+                </div>
+            </div>
+        </footer>
     </div>
-    <footer>
-      Разработка заняла ~5 минут. Использовалась нейросеть ChatGPT (OpenAI).
-    </footer>
-  </div>
 
-  <script>
-    const slides = document.querySelectorAll('.slide');
-    let index = 0;
-
-    function showSlide(i) {
-      slides.forEach((slide, idx) => {
-        slide.classList.remove('active');
-        if (idx === i) slide.classList.add('active');
-      });
-    }
-
-    setInterval(() => {
-      index = (index + 1) % slides.length;
-      showSlide(index);
-    }, 4000);
-  </script>
+    <script src="script.js"></script>
 </body>
 </html>
